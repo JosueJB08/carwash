@@ -1,0 +1,12 @@
+# Archivo fuente de precios: se usa para generar js/services.js,
+# no hace falta publicarlo en el sitio.
+Precios.xlsx
+~$*.xlsx
+
+# Configuración local de herramientas
+.claude/
+
+# Windows / OneDrive
+Thumbs.db
+desktop.ini
+.DS_Store
