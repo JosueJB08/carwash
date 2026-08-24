@@ -1,8 +1,9 @@
 # Lista de precios · CarWash
 
 Página estática de una sola pantalla con la lista de precios interactiva:
-selector de tamaño de vehículo, comparador de paquetes, servicios adicionales
-y cotizador que suma el total en vivo. Modo claro/oscuro con memoria.
+selector de tamaño de vehículo, comparador de paquetes, servicios adicionales,
+cotizador que suma el total en vivo y agenda de cita que se envía por WhatsApp.
+Modo claro/oscuro con memoria.
 
 Sin frameworks, sin dependencias, sin paso de compilación.
 
@@ -22,6 +23,8 @@ No hace falta tocar el HTML ni el CSS.
 | Qué quieres cambiar | Dónde |
 |---|---|
 | Nombre del negocio, moneda, nota legal | `NEGOCIO` |
+| **Número de WhatsApp** que recibe las citas | `NEGOCIO.whatsapp` |
+| Horario de atención y días cerrados | `HORARIO` |
 | Tamaños de vehículo y sus ejemplos | `TAMANOS` |
 | Lista de características que se comparan | `CARACTERISTICAS` |
 | Paquetes, qué incluye cada uno y sus precios | `PAQUETES` |
@@ -39,7 +42,24 @@ Reglas al editar:
   aparece solo en la página y en la tabla.
 
 Los `TODO:` dentro de `services.js` marcan lo que conviene personalizar
-(nombre del negocio y los ejemplos de cada tamaño de vehículo).
+(nombre del negocio, número de WhatsApp y los ejemplos de cada tamaño).
+
+## Agenda y envío por WhatsApp
+
+El cliente elige fecha y hora en el paso 4 y el botón verde abre WhatsApp con
+el resumen ya escrito. No hay servidor: es un enlace `wa.me`.
+
+- **Número:** ponlo en `NEGOCIO.whatsapp` con cualquier formato
+  (`55 1234 5678`, `+52 55 1234 5678`); se limpia solo. Mientras diga
+  `PENDIENTE`, el botón queda deshabilitado con un aviso.
+  Si los mensajes no llegan, cambia `NEGOCIO.paisLada` de `"52"` a `"521"`.
+- **Horario:** `HORARIO.dias` va de `0` (domingo) a `6` (sábado). Pon `null`
+  en un día para cerrarlo; el sitio rechazará esa fecha con un aviso.
+- `diasMaximosAdelanto` limita qué tan lejos se puede agendar (30 días).
+- `anticipacionMinimaMinutos` impide que agenden para dentro de un rato (60 min).
+
+Validaciones incluidas: fechas pasadas, fechas demasiado lejanas, días cerrados,
+horas fuera del horario y citas de hoy con muy poca anticipación.
 
 ## Estructura
 

@@ -10,7 +10,35 @@ const NEGOCIO = {
   lema: "Lista de precios",
   moneda: "MXN",
   locale: "es-MX",
-  nota: "Precios en pesos mexicanos (MXN), IVA incluido. Sujetos a cambio sin previo aviso."
+  nota: "Precios en pesos mexicanos (MXN), IVA incluido. Sujetos a cambio sin previo aviso.",
+
+  // TODO: número de WhatsApp del negocio, con lada. Acepta cualquier
+  // formato ("55 1234 5678", "+52 55 1234 5678"); se limpia solo.
+  // Mientras diga PENDIENTE, el botón de enviar queda deshabilitado.
+  whatsapp: "PENDIENTE",
+
+  // Lada del país, se antepone si el número va sin ella. 52 = México.
+  // Si los mensajes no llegan, prueba con "521" (celulares de México).
+  paisLada: "52"
+};
+
+/* Horario de atención: define qué fecha y hora puede elegir el cliente.
+   Las llaves son el día de la semana: 0 = domingo … 6 = sábado.
+   Pon `null` en un día para marcarlo como cerrado. */
+const HORARIO = {
+  dias: {
+    0: { abre: "08:00", cierra: "20:00" }, // domingo
+    1: { abre: "08:00", cierra: "20:00" }, // lunes
+    2: { abre: "08:00", cierra: "20:00" }, // martes
+    3: { abre: "08:00", cierra: "20:00" }, // miércoles
+    4: { abre: "08:00", cierra: "20:00" }, // jueves
+    5: { abre: "08:00", cierra: "20:00" }, // viernes
+    6: { abre: "08:00", cierra: "20:00" }  // sábado
+  },
+  // Con cuántos días de anticipación como máximo se puede agendar.
+  diasMaximosAdelanto: 30,
+  // Cuántos minutos antes, como mínimo, debe agendarse una cita de hoy.
+  anticipacionMinimaMinutos: 60
 };
 
 /* Tamaños de vehículo. Los precios de abajo usan estos mismos `id`.
