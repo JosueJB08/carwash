@@ -12,10 +12,9 @@ const NEGOCIO = {
   locale: "es-MX",
   nota: "Precios en pesos mexicanos (MXN), IVA incluido. Sujetos a cambio sin previo aviso.",
 
-  // TODO: número de WhatsApp del negocio, con lada. Acepta cualquier
-  // formato ("55 1234 5678", "+52 55 1234 5678"); se limpia solo.
-  // Mientras diga PENDIENTE, el botón de enviar queda deshabilitado.
-  whatsapp: "PENDIENTE",
+  // Número de WhatsApp que recibe las citas. Acepta cualquier formato
+  // ("446 142 2160", "+52 446 142 2160"); se limpia solo.
+  whatsapp: "4461422160",
 
   // Lada del país, se antepone si el número va sin ella. 52 = México.
   // Si los mensajes no llegan, prueba con "521" (celulares de México).
